@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 
 const links = [
   { label: 'About', href: '#about' },
-  { label: 'XR Projects', href: '#xr-projects' },
+  { label: 'Games & XR', href: '#xr-projects' },
   { label: 'Web Development', href: '#web-development' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
