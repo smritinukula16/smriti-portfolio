@@ -82,26 +82,6 @@ const xrProjects = [
     image: '/projects/ar-menu.jpg',
     accent: 'from-[#7C4DFF]/20 to-[#F472B6]/15',
   },
-  {
-    title: 'Riddle Escape',
-    subtitle: 'VR escape room',
-    description:
-      'A VR escape room where you solve riddles, find hidden crystals and slot them into sockets to unlock the exit, with hand-presence controllers.',
-    tech: ['Unity', 'C#', 'XR Interaction Toolkit', 'OpenXR'],
-    github: 'https://github.com/smritinukula16/see-vr',
-    image: null,
-    accent: 'from-[#E23150]/25 to-[#8F2D56]/20',
-  },
-  {
-    title: 'Laptop Information AR',
-    subtitle: 'Marker-based AR',
-    description:
-      'Scan a printed marker to see a 3D laptop with its specifications. Lean Touch lets you rotate and pinch-zoom the model.',
-    tech: ['Unity', 'Vuforia', 'C#', 'AR'],
-    github: 'https://github.com/smritinukula16/laptop-information',
-    image: null,
-    accent: 'from-[#2F6BFF]/20 to-[#4CC9F0]/15',
-  },
 ]
 
 const cardClass =

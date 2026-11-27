@@ -1,7 +1,18 @@
 import { ArrowUpRight, Globe, Layers3, Sparkles } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 
-const projects = [
+type WebProject = {
+  title: string
+  result: string
+  description: string
+  tech: string[]
+  demo: string | null
+  image: string | null
+  icon: typeof Globe
+  accent: string
+}
+
+const projects: WebProject[] = [
   {
     title: 'Patel Yarn House',
     result: 'Client project',
@@ -9,6 +20,7 @@ const projects = [
       'Complete e-commerce platform with admin dashboard, Razorpay integration and product management for a growing textile business.',
     tech: ['React', 'Node.js', 'Supabase', 'Razorpay'],
     demo: 'https://patelyarnhouse.com',
+    image: '/projects/web-patel.jpg',
     icon: Globe,
     accent: 'from-[#E23150]/20 to-[#F59E0B]/10',
   },
@@ -19,6 +31,7 @@ const projects = [
       'Responsive e-commerce website for a brass handicrafts business with clear product browsing and conversion-focused interactions.',
     tech: ['React', 'Node.js', 'Supabase'],
     demo: 'https://jainmetals.co.in',
+    image: '/projects/web-jain.jpg',
     icon: Layers3,
     accent: 'from-[#38BDF8]/20 to-[#4F46E5]/10',
   },
@@ -28,7 +41,8 @@ const projects = [
     description:
       'Modern responsive landing page designed to present the brand clearly and encourage customer enquiries.',
     tech: ['React', 'Next.js', 'Tailwind CSS'],
-    demo: 'http://victoryaluminium.co.in',
+    demo: null,
+    image: null,
     icon: Sparkles,
     accent: 'from-[#7C4DFF]/20 to-[#EC4899]/10',
   },
@@ -50,20 +64,29 @@ export function WebProjects() {
             const Icon = project.icon
             return (
               <Reveal as="article" key={project.title} delay={i * 90}>
-                <div className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E23150]/35 hover:shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
-                  <div className={`relative mb-6 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.accent} p-5`}>
-                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_60%)]" />
-                    <div className="relative flex items-center justify-between">
-                      <span className="inline-flex size-11 items-center justify-center rounded-2xl bg-black/20 text-white">
-                        <Icon className="size-5" />
-                      </span>
-                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.25em] text-white/85">
-                        {project.result}
-                      </span>
-                    </div>
+                <div className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.03] to-transparent shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-[#E23150]/35 hover:shadow-[0_20px_60px_rgba(0,0,0,0.25)]">
+                  <div className={`relative aspect-[16/10] overflow-hidden border-b border-white/10 bg-gradient-to-br ${project.accent}`}>
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={`${project.title} homepage`}
+                        loading="lazy"
+                        className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex size-full items-center justify-center">
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_60%)]" />
+                        <span className="relative inline-flex size-14 items-center justify-center rounded-2xl bg-black/20 text-white">
+                          <Icon className="size-6" />
+                        </span>
+                      </div>
+                    )}
+                    <span className="absolute right-3 top-3 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-[10px] uppercase tracking-[0.25em] text-white/90 backdrop-blur">
+                      {project.result}
+                    </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col">
+                  <div className="flex flex-1 flex-col p-6">
                     <h3 className="text-xl font-semibold tracking-tight text-foreground">{project.title}</h3>
                     <p className="mt-3 flex-1 text-pretty text-sm leading-relaxed text-muted-foreground">{project.description}</p>
 
@@ -75,6 +98,7 @@ export function WebProjects() {
                       ))}
                     </ul>
 
+                    {project.demo && (
                     <div className="mt-6 flex flex-wrap items-center gap-3">
                       <a
                         href={project.demo}
@@ -86,6 +110,7 @@ export function WebProjects() {
                         Visit Website
                       </a>
                     </div>
+                    )}
                   </div>
                 </div>
               </Reveal>

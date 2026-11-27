@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Mail, Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const links = [
@@ -46,10 +46,11 @@ export function Navbar() {
         </ul>
 
         <a
-          href="#contact"
-          className="hidden rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-105 md:inline-flex"
+          href="mailto:smritinukula16@gmail.com"
+          className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-transform hover:scale-105 md:inline-flex"
         >
-          Let&apos;s connect
+          <Mail className="size-4" />
+          Email me
         </a>
 
         <button
